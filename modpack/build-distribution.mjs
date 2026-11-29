@@ -137,6 +137,26 @@ const fabric = await fabricModule()
 console.log('Mods:')
 const mods = await modModules()
 
+// ---------- Mods built from this repo ----------
+async function localModules() {
+    const out = []
+    for (const m of cfg.localMods ?? []) {
+        const buf = await readFile(join(here, m.file))
+        const MD5 = createHash('md5').update(buf).digest('hex')
+        // The hash goes in the version so a new build is always re-downloaded.
+        out.push({
+            id: `${m.id}:${MD5.slice(0, 12)}@jar`,
+            name: m.name,
+            type: 'FabricMod',
+            required: { value: true },
+            artifact: { size: buf.length, MD5, url: `${cfg.rawBaseUrl}/modpack/${m.file}` }
+        })
+        console.log(`  ${m.name} (built from this repo)`)
+    }
+    return out
+}
+const local = await localModules()
+
 const s = cfg.server
 const distribution = {
     version: cfg.distributionVersion,
@@ -152,7 +172,7 @@ const distribution = {
         javaOptions: cfg.java,
         mainServer: s.mainServer,
         autoconnect: s.autoconnect,
-        modules: [fabric, ...mods]
+        modules: [fabric, ...mods, ...local]
     }],
     // Read by the launcher's own-mods check (not part of the Helios spec, ignored by it otherwise).
     blockedMods: cfg.blockedMods

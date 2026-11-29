@@ -1,13 +1,13 @@
 {
   "_readme": "Edit this file to change the server or mod pack. A GitHub Action rebuilds distribution.json from it, and every launcher picks up the change on its next start.",
-  "distributionVersion": "1.0.0",
+  "distributionVersion": "1.1.0",
   "server": {
     "id": "galaxysmp",
     "name": "Galaxy SMP",
     "description": "Galaxy SMP (Minecraft 26.1.2, Fabric)",
     "address": "play.example.com:25565",
     "icon": "https://raw.githubusercontent.com/fresh-1/minecraft-client-/main/launcher/app/assets/images/SealCircle.png",
-    "autoconnect": true,
+    "autoconnect": false,
     "mainServer": true
   },
   "minecraftVersion": "26.1.2",
@@ -79,5 +79,14 @@
     "liquidbounce",
     "bleachhack",
     "xray"
-  ]
+  ],
+  "_localModsReadme": "Mod jars built from this repo (client-mod/). The Build mod pack action builds them into modpack/files/ and links them from main.",
+  "localMods": [
+    {
+      "file": "files/galaxyclient.jar",
+      "id": "net.galaxysmp:galaxyclient",
+      "name": "Galaxy SMP Client"
+    }
+  ],
+  "rawBaseUrl": "https://raw.githubusercontent.com/fresh-1/minecraft-client-/main"
 }

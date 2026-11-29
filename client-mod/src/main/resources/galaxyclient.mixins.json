@@ -1,0 +1,9 @@
+{
+	"required": true,
+	"package": "net.galaxysmp.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": ["MinecraftTitleMixin"],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -428,6 +428,8 @@ class ProcessBuilder {
         }
         args.push('-Xmx' + ConfigManager.getMaxRAM(this.server.rawServer.id))
         args.push('-Xms' + ConfigManager.getMinRAM(this.server.rawServer.id))
+        // Server address for the Galaxy client mod's "Join Galaxy SMP" button.
+        args.push(`-Dgalaxy.server=${this.server.hostname}:${this.server.port}`)
         args = args.concat(ConfigManager.getJVMOptions(this.server.rawServer.id))
 
         // Main Java Class

@@ -8,6 +8,7 @@ on:
     paths:
       - 'modpack/modpack.json'
       - 'modpack/build-distribution.mjs'
+      - 'client-mod/**'
       - '.github/workflows/modpack.yml'
   workflow_dispatch:
 
@@ -26,17 +27,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Build the Galaxy client mod
+        working-directory: client-mod
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+          mkdir -p ../modpack/files
+          cp build/libs/galaxyclient-*[0-9].jar ../modpack/files/galaxyclient.jar
       - name: Build distribution.json
         run: node modpack/build-distribution.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: distribution
-          path: modpack/distribution.json
+          path: |
+            modpack/distribution.json
+            modpack/files/
       - name: Commit distribution.json (main only)
         if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add modpack/distribution.json
-          git diff --cached --quiet || git commit -m "Update mod pack distribution.json"
+          git add modpack/distribution.json modpack/files/
+          git diff --cached --quiet || git commit -m "Update mod pack (distribution.json and built mods)"
           git push
