@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "rss": "",
   "servers": [
     {
@@ -7,7 +7,7 @@
       "name": "Galaxy SMP",
       "description": "Galaxy SMP (Minecraft 26.1.2, Fabric)",
       "icon": "https://raw.githubusercontent.com/fresh-1/minecraft-client-/main/launcher/app/assets/images/SealCircle.png",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "address": "play.example.com:25565",
       "minecraftVersion": "26.1.2",
       "javaOptions": {
@@ -19,7 +19,7 @@
         }
       },
       "mainServer": true,
-      "autoconnect": true,
+      "autoconnect": false,
       "modules": [
         {
           "id": "net.fabricmc:fabric-loader:0.20.1",
@@ -738,6 +738,19 @@
             "size": 390532,
             "MD5": "8caa6147aed27afcdcebaf1733cf2572",
             "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/7DOlBizd/mezz_config-26.1.2-fabric-0.7.1.jar"
+          }
+        },
+        {
+          "id": "net.galaxysmp:galaxyclient:84f2a163527e@jar",
+          "name": "Galaxy SMP Client",
+          "type": "FabricMod",
+          "required": {
+            "value": true
+          },
+          "artifact": {
+            "size": 6049,
+            "MD5": "84f2a163527eedea5bab05f7e2554e3c",
+            "url": "https://raw.githubusercontent.com/fresh-1/minecraft-client-/main/modpack/files/galaxyclient.jar"
           }
         }
       ]
