@@ -93,6 +93,7 @@ async function bestVersion(slugOrId) {
 }
 
 async function modModules() {
+    const listed = new Set(cfg.mods)
     const queue = [...cfg.mods]
     const seenProjects = new Set()
     const modules = []
@@ -103,7 +104,13 @@ async function modModules() {
         if (seenProjects.has(project.id)) continue
         seenProjects.add(project.id)
         const v = await bestVersion(project.id)
-        if (!v) { missing.push(project.slug); continue }
+        if (!v) {
+            // A mod you listed must exist. A dependency without a Fabric build is usually a
+            // dependency of the mod's Forge/NeoForge edition, so just note it and move on.
+            if (listed.has(slug)) missing.push(project.slug)
+            else console.log(`  (skipped dependency ${project.slug}: no Fabric ${MC} build)`)
+            continue
+        }
         const file = v.files.find(f => f.primary) ?? v.files[0]
         const info = await fileInfo(file.url)
         const safeVer = v.version_number.replace(/[^A-Za-z0-9._+-]/g, '_')
