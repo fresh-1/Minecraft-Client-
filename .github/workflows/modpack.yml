@@ -1,0 +1,42 @@
+name: Build mod pack
+
+# Rebuilds modpack/distribution.json (what every launcher downloads on start-up)
+# from modpack/modpack.json. On main the result is committed back so launchers
+# pick it up; on other branches it is only built and attached to the run.
+on:
+  push:
+    paths:
+      - 'modpack/modpack.json'
+      - 'modpack/build-distribution.mjs'
+      - '.github/workflows/modpack.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: modpack-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build distribution.json
+        run: node modpack/build-distribution.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution
+          path: modpack/distribution.json
+      - name: Commit distribution.json (main only)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modpack/distribution.json
+          git diff --cached --quiet || git commit -m "Update mod pack distribution.json"
+          git push

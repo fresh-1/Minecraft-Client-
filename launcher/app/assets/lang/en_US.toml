@@ -207,12 +207,16 @@ launchWrapperNotDownloaded = "The main file, LaunchWrapper, failed to download p
 doneEnjoyServer = "Done. Enjoy the server!"
 checkConsoleForDetails = "Please check the console (CTRL + Shift + i) for more details."
 
+[js.landing.blockedMods]
+title = "Blocked Mods Found"
+text = "These mods aren't allowed on this server:{list}<br><br>Remove or disable them in Settings, under Mods, then press Play again."
+
 [js.landing.news]
 checking = "Checking for News"
 
 [js.landing.discord]
 loading = "Loading game.."
-joining = "Sailing to Westeros!"
+joining = "Launching into the galaxy!"
 joined = "Exploring the Realm!"
 
 [js.overlay]

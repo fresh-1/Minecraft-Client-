@@ -2,9 +2,9 @@ const { DistributionAPI } = require('helios-core/common')
 
 const ConfigManager = require('./configmanager')
 
-// Old WesterosCraft url.
-// exports.REMOTE_DISTRO_URL = 'http://mc.westeroscraft.com/WesterosCraftLauncher/distribution.json'
-exports.REMOTE_DISTRO_URL = 'https://helios-files.geekcorner.eu.org/distribution.json'
+// The server's mod pack and settings. Rebuilt by the "Build mod pack" GitHub Action
+// whenever modpack/modpack.json changes on the main branch.
+exports.REMOTE_DISTRO_URL = 'https://raw.githubusercontent.com/fresh-1/minecraft-client-/main/modpack/distribution.json'
 
 const api = new DistributionAPI(
     ConfigManager.getLauncherDirectory(),

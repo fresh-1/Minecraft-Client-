@@ -30,6 +30,7 @@ const {
 // Internal Requirements
 const DiscordWrapper          = require('./assets/js/discordwrapper')
 const ProcessBuilder          = require('./assets/js/processbuilder')
+const BlockedMods             = require('./assets/js/blockedmods')
 
 // Launch Elements
 const launch_content          = document.getElementById('launch_content')
@@ -550,6 +551,18 @@ async function dlAsync(login = true) {
 
     const modLoaderData = await distributionIndexProcessor.loadModLoaderVersionJson(serv)
     const versionData = await mojangIndexProcessor.getVersionJson()
+
+    // Refuse to launch while the player's own mods folder holds a blocked (cheat) mod.
+    const blockedHits = BlockedMods.findBlockedMods(
+        path.join(ConfigManager.getInstanceDirectory(), serv.rawServer.id),
+        distro.rawDistribution.blockedMods
+    )
+    if(blockedHits.length > 0) {
+        loggerLaunchSuite.warn('Blocked mods found:', blockedHits)
+        const list = blockedHits.map(h => `<br>&bull; ${h.file}`).join('')
+        showLaunchFailure(Lang.queryJS('landing.blockedMods.title'), Lang.queryJS('landing.blockedMods.text', { list }))
+        return
+    }
 
     if(login) {
         const authUser = ConfigManager.getSelectedAccount()

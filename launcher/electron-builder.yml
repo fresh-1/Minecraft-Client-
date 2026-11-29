@@ -1,8 +1,8 @@
-appId: 'helioslauncher'
-productName: 'Helios Launcher'
-artifactName: '${productName}-setup-${version}.${ext}'
+appId: 'galaxysmplauncher'
+productName: 'Galaxy SMP Launcher'
+artifactName: 'GalaxySMP-Launcher-setup-${version}.${ext}'
 
-copyright: 'Copyright © 2018-2026 Daniel Scalzi'
+copyright: 'Copyright © 2026 Galaxy SMP. Based on Helios Launcher © 2017-2026 Daniel Scalzi (MIT).'
 
 asar: true
 compression: 'maximum'
@@ -33,19 +33,24 @@ mac:
       arch:
         - 'x64'
         - 'arm64'
-  artifactName: '${productName}-setup-${version}-${arch}.${ext}'
+  artifactName: 'GalaxySMP-Launcher-setup-${version}-${arch}.${ext}'
   category: 'public.app-category.games'
 
 # Linux Configuration
 linux: 
   target: 'AppImage'
-  maintainer: 'Daniel Scalzi'
-  vendor: 'Daniel Scalzi'
-  synopsis: 'Modded Minecraft Launcher'
-  description: 'Custom launcher which allows users to join modded servers. All mods, configurations, and updates are handled automatically.'
+  maintainer: 'Galaxy SMP'
+  vendor: 'Galaxy SMP'
+  synopsis: 'Galaxy SMP Minecraft Launcher'
+  description: 'Launcher for the Galaxy SMP server. Mods, settings and updates are handled automatically.'
   category: 'Game'
 
 
 directories:
   buildResources: 'build'
   output: 'dist'
+# Auto-updates come from this repo's GitHub releases.
+publish:
+  provider: github
+  owner: fresh-1
+  repo: minecraft-client-
