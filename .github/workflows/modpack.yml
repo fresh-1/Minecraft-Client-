@@ -36,6 +36,12 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew build --no-daemon
+          # The mixins hook these vanilla methods; fail early if Minecraft renamed them.
+          MC_JAR=$(find ~/.gradle/caches -path '*minecraft*' -name '*client*26.1.2*.jar' -o -path '*minecraft*' -name 'minecraft-*26.1.2*.jar' | grep -v sources | head -n 20)
+          echo "$MC_JAR"
+          for j in $MC_JAR; do javap -p -cp "$j" net.minecraft.client.Minecraft 2>/dev/null | grep -q ' createTitle()' && FOUND_TITLE=1; javap -p -cp "$j" net.minecraft.client.gui.screens.TitleScreen 2>/dev/null | grep -q ' void init()' && FOUND_INIT=1; done
+          test -n "$FOUND_TITLE" || { echo "Minecraft.createTitle() not found"; exit 1; }
+          test -n "$FOUND_INIT" || { echo "TitleScreen.init() not found"; exit 1; }
           mkdir -p ../modpack/files
           cp build/libs/galaxyclient-*[0-9].jar ../modpack/files/galaxyclient.jar
       - name: Build distribution.json
