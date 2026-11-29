@@ -5,6 +5,8 @@ name: Build launcher
 # launchers update themselves from the latest release.
 on:
   push:
+    branches:
+      - '**'
     paths:
       - 'launcher/**'
       - '.github/workflows/launcher.yml'
